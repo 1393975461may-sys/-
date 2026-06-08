@@ -3,143 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>古茗门店盈利计算器 - 回本版</title>
+    <title>门店盈利回本计算器</title>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif;}
-        body{background:#f5f5f5;padding:15px;max-width:800px;margin:0 auto;}
-        .container{background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
-        .title{text-align:center;margin-bottom:20px;font-size:22px;}
-        .section{margin:15px 0;}
-        .section-title{font-size:16px;font-weight:bold;margin-bottom:10px;color:#333;}
-        .form-item{margin-bottom:10px;}
-        .form-item label{display:block;margin-bottom:5px;font-size:14px;color:#555;}
-        .form-item input{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:15px;}
-        .btn{padding:10px 15px;background:#2f86eb;color:#fff;border:none;border-radius:6px;margin:5px 0;cursor:pointer;}
-        .btn-danger{background:#ff4d4f;}
-        .result{padding:15px;background:#f7f8fa;border-radius:8px;margin:15px 0;}
-        .result-item{display:flex;justify-content:space-between;margin:5px 0;font-size:15px;}
-        .progress{width:100%;height:24px;background:#eee;border-radius:12px;margin:10px 0;overflow:hidden;}
-        .progress-bar{height:100%;background:#00b42a;width:0%;text-align:center;color:#fff;font-size:13px;line-height:24px;transition:0.3s;}
-        .split{height:1px;background:#eee;margin:20px 0;}
+        *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,"Microsoft YaHei",sans-serif;}
+        body{background:#f5f7fa;padding:15px;max-width:700px;margin:0 auto;}
+        .card{background:#fff;border-radius:12px;padding:20px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+        .title{text-align:center;font-size:20px;margin-bottom:15px;}
+        .item{margin-bottom:12px;}
+        label{display:block;margin-bottom:6px;font-size:14px;color:#333;}
+        input{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;}
+        .btn{background:#0088ff;color:#fff;border:none;border-radius:8px;padding:12px;width:100%;font-size:16px;margin:10px 0;}
+        .result{padding:15px;background:#f0f7ff;border-radius:10px;margin:10px 0;}
+        .line{display:flex;justify-content:space-between;margin:6px 0;font-size:15px;}
+        .progress{height:26px;background:#eee;border-radius:13px;overflow:hidden;margin:10px 0;}
+        .bar{height:100%;background:#00c48c;width:0%;text-align:center;color:#fff;line-height:26px;font-size:13px;transition:width 0.3s;}
     </style>
 </head>
 <body>
-<div class="container">
-    <h2 class="title">古茗门店盈利 & 回本计算器</h2>
 
-    <!-- 1. 总投入 + 已赚回金额 -->
-    <div class="section">
-        <div class="section-title">📊 回本基础设置</div>
-        <div class="form-item">
-            <label>门店总投入成本（元）</label>
-            <input type="number" id="total_invest" placeholder="例如：300000">
-        </div>
-        <div class="form-item">
-            <label>已累计赚回金额（元）<br><small>填入历史总盈利，自动算回本</small></label>
-            <input type="number" id="already_back" value="0">
-        </div>
+<div class="card">
+    <div class="title">门店盈利 & 回本计算器</div>
+
+    <div class="item">
+        <label>总投入成本（元）</label>
+        <input type="number" id="total" placeholder="请输入总投入">
     </div>
 
-    <div class="split"></div>
-
-    <!-- 2. 每月净利润（你填月，回本就算月） -->
-    <div class="section">
-        <div class="section-title">💰 每月净利润</div>
-        <div class="form-item">
-            <label>每月净利润（元）<br><small>直接填你每个月净赚多少钱</small></label>
-            <input type="number" id="month_profit" placeholder="输入每月净利润">
-        </div>
+    <div class="item">
+        <label>已累计赚回金额（元）</label>
+        <input type="number" id="already" value="0" placeholder="历史总盈利">
     </div>
 
-    <div class="split"></div>
-
-    <!-- 3. 自定义类目（5个，名称可自己改！） -->
-    <div class="section">
-        <div class="section-title">📝 自定义支出类目（可改名称）</div>
-        <div class="form-item">
-            <label>自定义类目 1 名称：</label>
-            <input type="text" id="cat1_name" placeholder="例如：设备分期">
-        </div>
-        <div class="form-item">
-            <label>自定义类目 2 名称：</label>
-            <input type="text" id="cat2_name" placeholder="例如：建店分摊">
-        </div>
-        <div class="form-item">
-            <label>自定义类目 3 名称：</label>
-            <input type="text" id="cat3_name" placeholder="例如：平台服务费">
-        </div>
-        <div class="form-item">
-            <label>自定义类目 4 名称：</label>
-            <input type="text" id="cat4_name" placeholder="例如：备用金">
-        </div>
-        <div class="form-item">
-            <label>自定义类目 5 名称：</label>
-            <input type="text" id="cat5_name" placeholder="例如：其他固定支出">
-        </div>
+    <div class="item">
+        <label>每月净利润（元）</label>
+        <input type="number" id="month" placeholder="每月净赚">
     </div>
 
-    <div class="split"></div>
+    <div class="item" style="margin-top:20px;">
+        <label>自定义类目 1 名称</label>
+        <input type="text" id="n1" placeholder="自己填写">
+    </div>
+    <div class="item">
+        <label>自定义类目 2 名称</label>
+        <input type="text" id="n2" placeholder="自己填写">
+    </div>
+    <div class="item">
+        <label>自定义类目 3 名称</label>
+        <input type="text" id="n3" placeholder="自己填写">
+    </div>
+    <div class="item">
+        <label>自定义类目 4 名称</label>
+        <input type="text" id="n4" placeholder="自己填写">
+    </div>
+    <div class="item">
+        <label>自定义类目 5 名称</label>
+        <input type="text" id="n5" placeholder="自己填写">
+    </div>
 
-    <!-- 4. 计算按钮 + 结果 -->
-    <button class="btn" onclick="calc()">立即计算回本周期</button>
+    <button class="btn" onclick="go()">计算回本周期</button>
+</div>
 
+<div class="card">
     <div class="result">
-        <div class="result-item">
-            <span>总投入：</span>
-            <span id="r_invest">0</span>
-        </div>
-        <div class="result-item">
-            <span>已赚回：</span>
-            <span id="r_already">0</span>
-        </div>
-        <div class="result-item">
-            <span>每月净利润：</span>
-            <span id="r_month">0</span>
-        </div>
-        <div class="result-item">
-            <span>剩余回本金额：</span>
-            <span id="r_remain">0</span>
-        </div>
-        <div class="result-item" style="font-weight:bold;font-size:16px;">
-            <span>还需回本：</span>
-            <span id="r_time" style="color:#2f86eb;">0 个月</span>
-        </div>
+        <div class="line"><span>总投入：</span><span id="t">0</span></div>
+        <div class="line"><span>已赚回：</span><span id="a">0</span></div>
+        <div class="line"><span>月净利润：</span><span id="m">0</span></div>
+        <div class="line"><span>剩余金额：</span><span id="rm">0</span></div>
+        <div class="line" style="font-weight:bold;font-size:16px;color:#0088ff"><span>还需回本：</span><span id="rt">0 个月</span></div>
     </div>
 
     <div class="progress">
-        <div class="progress-bar" id="bar">0%</div>
+        <div class="bar" id="bar">0%</div>
     </div>
-
 </div>
 
 <script>
-function calc() {
-    // 读取输入
-    let total = Number(document.getElementById('total_invest').value) || 0;
-    let already = Number(document.getElementById('already_back').value) || 0;
-    let month = Number(document.getElementById('month_profit').value) || 0;
+function go() {
+    let total = Number(document.getElementById('total').value) || 0;
+    let already = Number(document.getElementById('already').value) || 0;
+    let month = Number(document.getElementById('month').value) || 0;
 
-    // 计算
-    let remain_money = Math.max(total - already, 0);
-    let remain_month = 0;
-    let percent = 0;
+    let remainMoney = Math.max(total - already, 0);
+    let remainMonth = month > 0 ? Math.ceil(remainMoney / month) : 0;
+    let percent = total > 0 ? Math.min((already / total) * 100, 100) : 0;
 
-    if (month > 0) {
-        remain_month = Math.ceil(remain_money / month);
-        percent = Math.min((already / total) * 100, 100);
-    }
-
-    if (total == 0) percent = 0;
-
-    // 显示
-    document.getElementById('r_invest').innerText = total.toLocaleString() + ' 元';
-    document.getElementById('r_already').innerText = already.toLocaleString() + ' 元';
-    document.getElementById('r_month').innerText = month.toLocaleString() + ' 元/月';
-    document.getElementById('r_remain').innerText = remain_money.toLocaleString() + ' 元';
-    document.getElementById('r_time').innerText = remain_month + ' 个月';
+    document.getElementById('t').innerText = total.toLocaleString() + ' 元';
+    document.getElementById('a').innerText = already.toLocaleString() + ' 元';
+    document.getElementById('m').innerText = month.toLocaleString() + ' 元/月';
+    document.getElementById('rm').innerText = remainMoney.toLocaleString() + ' 元';
+    document.getElementById('rt').innerText = remainMonth + ' 个月';
     document.getElementById('bar').style.width = percent + '%';
     document.getElementById('bar').innerText = percent.toFixed(1) + '%';
 }
 </script>
+
 </body>
 </html>
