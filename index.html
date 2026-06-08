@@ -3,99 +3,336 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>门店盈利回本计算器</title>
+    <title>门店经营计算器（月数据·回本版）</title>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,"Microsoft YaHei",sans-serif;}
-        body{background:#f5f7fa;padding:15px;max-width:700px;margin:0 auto;}
-        .card{background:#fff;border-radius:12px;padding:20px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
-        .title{text-align:center;font-size:20px;margin-bottom:15px;}
-        .item{margin-bottom:12px;}
-        label{display:block;margin-bottom:6px;font-size:14px;color:#333;}
-        input{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;}
-        .btn{background:#0088ff;color:#fff;border:none;border-radius:8px;padding:12px;width:100%;font-size:16px;margin:10px 0;}
-        .result{padding:15px;background:#f0f7ff;border-radius:10px;margin:10px 0;}
-        .line{display:flex;justify-content:space-between;margin:6px 0;font-size:15px;}
-        .progress{height:26px;background:#eee;border-radius:13px;overflow:hidden;margin:10px 0;}
-        .bar{height:100%;background:#00c48c;width:0%;text-align:center;color:#fff;line-height:26px;font-size:13px;transition:width 0.3s;}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background: #f5f5f5;
+            padding: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 15px 0 10px;
+        }
+        .form-item {
+            margin-bottom: 12px;
+        }
+        .form-item label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #555;
+        }
+        .form-item input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .btn-primary { background: #52c41a; }
+        .btn-secondary { background: #1890ff; }
+        .btn-danger { background: #ff4d4f; }
+        .result-box {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+        .progress-wrap {
+            width: 100%;
+            height: 24px;
+            background: #e8e8e8;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-bar {
+            height: 100%;
+            background: #52c41a;
+            color: white;
+            text-align: center;
+            line-height: 24px;
+            font-size: 13px;
+            transition: width 0.3s;
+        }
+        .record-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .record-table th, .record-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+            font-size: 13px;
+        }
+        .record-table th {
+            background: #f0f0f0;
+        }
+        .tip {
+            font-size: 12px;
+            color: #999;
+            margin-top: 15px;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
+    <div class="container">
+        <h2 class="title">门店经营计算器（月数据·回本版）</h2>
 
-<div class="card">
-    <div class="title">门店盈利 & 回本计算器</div>
+        <!-- 回本基础设置 -->
+        <div class="section-title">一、回本基础设置</div>
+        <div class="form-item">
+            <label>门店总投入成本（元）</label>
+            <input type="number" id="totalInvest" placeholder="例如：300000" value="0">
+        </div>
+        <div class="form-item">
+            <label>已累计赚回金额（元）<br><small>包含历史所有净利润，自动计入回本进度</small></label>
+            <input type="number" id="alreadyBack" placeholder="0" value="0">
+        </div>
 
-    <div class="item">
-        <label>总投入成本（元）</label>
-        <input type="number" id="total" placeholder="请输入总投入">
+        <!-- 月度数据输入 -->
+        <div class="section-title">二、月度经营数据</div>
+        <div class="form-item">
+            <label>月营业额（元）</label>
+            <input type="number" id="monthSales" placeholder="例如：60000" value="0">
+        </div>
+        <div class="form-item">
+            <label>月原料成本（元）</label>
+            <input type="number" id="monthCost" placeholder="例如：20000" value="0">
+        </div>
+        <div class="form-item">
+            <label>月基础固定成本（房租+水电+人工+杂项）（元）</label>
+            <input type="number" id="monthBaseFixed" placeholder="例如：15000" value="0">
+        </div>
+
+        <!-- 自定义类目（名称可修改） -->
+        <div class="section-title">三、自定义类目（名称可修改）</div>
+        <div class="form-item">
+            <label>类目1名称：</label>
+            <input type="text" id="cat1Name" placeholder="例如：设备分期" value="大件设备分期">
+            <input type="number" id="cat1Value" placeholder="金额（元/月）" value="0">
+        </div>
+        <div class="form-item">
+            <label>类目2名称：</label>
+            <input type="text" id="cat2Name" placeholder="例如：建店分摊" value="建店成本分摊">
+            <input type="number" id="cat2Value" placeholder="金额（元/月）" value="0">
+        </div>
+        <div class="form-item">
+            <label>类目3名称：</label>
+            <input type="text" id="cat3Name" placeholder="例如：平台服务费" value="平台/品牌服务费">
+            <input type="number" id="cat3Value" placeholder="金额（元/月）" value="0">
+        </div>
+        <div class="form-item">
+            <label>类目4名称：</label>
+            <input type="text" id="cat4Name" placeholder="例如：备用金" value="物料备用金">
+            <input type="number" id="cat4Value" placeholder="金额（元/月）" value="0">
+        </div>
+        <div class="form-item">
+            <label>类目5名称：</label>
+            <input type="text" id="cat5Name" placeholder="例如：其他支出" value="其他固定支出">
+            <input type="number" id="cat5Value" placeholder="金额（元/月）" value="0">
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="calc()">计算 & 保存记录</button>
+            <button class="btn btn-secondary" onclick="exportRecords()">导出记录</button>
+            <button class="btn btn-danger" onclick="clearRecords()">清空记录</button>
+        </div>
+
+        <!-- 计算结果 -->
+        <div class="result-box">
+            <div class="result-item"><span>月净利润：</span><span id="monthProfit">0 元</span></div>
+            <div class="result-item"><span>剩余回本金额：</span><span id="remainMoney">0 元</span></div>
+            <div class="result-item" style="font-weight:bold; font-size:16px;">
+                <span>预计回本周期：</span><span id="paybackTime">0 个月</span>
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-bar" id="progressBar">0%</div>
+            </div>
+        </div>
+
+        <!-- 历史记录 -->
+        <div class="section-title">四、历史记录台账</div>
+        <table class="record-table" id="recordTable">
+            <thead>
+                <tr>
+                    <th>日期</th>
+                    <th>月营业额</th>
+                    <th>月净利润</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="recordBody"></tbody>
+        </table>
+
+        <div class="tip">数据保存在本地浏览器，建议定期导出备份</div>
     </div>
 
-    <div class="item">
-        <label>已累计赚回金额（元）</label>
-        <input type="number" id="already" value="0" placeholder="历史总盈利">
-    </div>
+    <script>
+        const STORAGE_KEY = 'shop_month_records';
 
-    <div class="item">
-        <label>每月净利润（元）</label>
-        <input type="number" id="month" placeholder="每月净赚">
-    </div>
+        // 初始化页面
+        window.onload = function() {
+            renderRecords();
+            calc();
+        }
 
-    <div class="item" style="margin-top:20px;">
-        <label>自定义类目 1 名称</label>
-        <input type="text" id="n1" placeholder="自己填写">
-    </div>
-    <div class="item">
-        <label>自定义类目 2 名称</label>
-        <input type="text" id="n2" placeholder="自己填写">
-    </div>
-    <div class="item">
-        <label>自定义类目 3 名称</label>
-        <input type="text" id="n3" placeholder="自己填写">
-    </div>
-    <div class="item">
-        <label>自定义类目 4 名称</label>
-        <input type="text" id="n4" placeholder="自己填写">
-    </div>
-    <div class="item">
-        <label>自定义类目 5 名称</label>
-        <input type="text" id="n5" placeholder="自己填写">
-    </div>
+        // 核心计算函数（修复月/日bug，回本按月计算）
+        function calc() {
+            // 读取输入
+            const totalInvest = Number(document.getElementById('totalInvest').value) || 0;
+            const alreadyBack = Number(document.getElementById('alreadyBack').value) || 0;
+            const monthSales = Number(document.getElementById('monthSales').value) || 0;
+            const monthCost = Number(document.getElementById('monthCost').value) || 0;
+            const monthBaseFixed = Number(document.getElementById('monthBaseFixed').value) || 0;
+            const cat1 = Number(document.getElementById('cat1Value').value) || 0;
+            const cat2 = Number(document.getElementById('cat2Value').value) || 0;
+            const cat3 = Number(document.getElementById('cat3Value').value) || 0;
+            const cat4 = Number(document.getElementById('cat4Value').value) || 0;
+            const cat5 = Number(document.getElementById('cat5Value').value) || 0;
 
-    <button class="btn" onclick="go()">计算回本周期</button>
-</div>
+            // 计算月净利润
+            const totalExtraFixed = cat1 + cat2 + cat3 + cat4 + cat5;
+            const totalFixed = monthBaseFixed + totalExtraFixed;
+            const monthProfit = monthSales - monthCost - totalFixed;
 
-<div class="card">
-    <div class="result">
-        <div class="line"><span>总投入：</span><span id="t">0</span></div>
-        <div class="line"><span>已赚回：</span><span id="a">0</span></div>
-        <div class="line"><span>月净利润：</span><span id="m">0</span></div>
-        <div class="line"><span>剩余金额：</span><span id="rm">0</span></div>
-        <div class="line" style="font-weight:bold;font-size:16px;color:#0088ff"><span>还需回本：</span><span id="rt">0 个月</span></div>
-    </div>
+            // 读取历史记录，计算累计已赚金额
+            let records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            let historyTotalProfit = records.reduce((sum, r) => sum + r.monthProfit, 0);
+            const totalAlready = alreadyBack + historyTotalProfit;
 
-    <div class="progress">
-        <div class="bar" id="bar">0%</div>
-    </div>
-</div>
+            // 回本计算（按月）
+            const remainMoney = Math.max(totalInvest - totalAlready, 0);
+            let paybackMonths = 0;
+            let progressPercent = 0;
 
-<script>
-function go() {
-    let total = Number(document.getElementById('total').value) || 0;
-    let already = Number(document.getElementById('already').value) || 0;
-    let month = Number(document.getElementById('month').value) || 0;
+            if (monthProfit > 0) {
+                paybackMonths = Math.ceil(remainMoney / monthProfit);
+            }
+            if (totalInvest > 0) {
+                progressPercent = Math.min((totalAlready / totalInvest) * 100, 100);
+            }
 
-    let remainMoney = Math.max(total - already, 0);
-    let remainMonth = month > 0 ? Math.ceil(remainMoney / month) : 0;
-    let percent = total > 0 ? Math.min((already / total) * 100, 100) : 0;
+            // 显示结果
+            document.getElementById('monthProfit').innerText = monthProfit.toFixed(2) + ' 元';
+            document.getElementById('remainMoney').innerText = remainMoney.toFixed(2) + ' 元';
+            document.getElementById('paybackTime').innerText = paybackMonths + ' 个月';
+            document.getElementById('progressBar').style.width = progressPercent + '%';
+            document.getElementById('progressBar').innerText = progressPercent.toFixed(1) + '%';
 
-    document.getElementById('t').innerText = total.toLocaleString() + ' 元';
-    document.getElementById('a').innerText = already.toLocaleString() + ' 元';
-    document.getElementById('m').innerText = month.toLocaleString() + ' 元/月';
-    document.getElementById('rm').innerText = remainMoney.toLocaleString() + ' 元';
-    document.getElementById('rt').innerText = remainMonth + ' 个月';
-    document.getElementById('bar').style.width = percent + '%';
-    document.getElementById('bar').innerText = percent.toFixed(1) + '%';
-}
-</script>
+            // 保存当前记录
+            saveCurrentRecord(monthSales, monthProfit);
+        }
 
+        // 保存当前记录
+        function saveCurrentRecord(sales, profit) {
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}-${(now.getMonth()+1).toString().padStart(2,'0')}`;
+            let records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            records.unshift({
+                id: Date.now(),
+                date: dateStr,
+                sales: sales,
+                monthProfit: profit
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            renderRecords();
+        }
+
+        // 渲染历史记录
+        function renderRecords() {
+            const tbody = document.getElementById('recordBody');
+            let records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            tbody.innerHTML = '';
+
+            if (records.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4">暂无记录</td></tr>';
+                return;
+            }
+
+            records.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${r.date}</td>
+                    <td>${r.sales.toFixed(2)}</td>
+                    <td>${r.monthProfit.toFixed(2)}</td>
+                    <td><button onclick="deleteRecord(${r.id})">删除</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 删除单条记录
+        function deleteRecord(id) {
+            let records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            records = records.filter(r => r.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            renderRecords();
+            calc();
+        }
+
+        // 导出所有记录
+        function exportRecords() {
+            const data = localStorage.getItem(STORAGE_KEY) || '[]';
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `门店记录_${new Date().toLocaleDateString()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // 清空所有记录
+        function clearRecords() {
+            if (confirm('确定要清空所有历史记录吗？此操作不可恢复！')) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderRecords();
+                calc();
+            }
+        }
+    </script>
 </body>
 </html>
